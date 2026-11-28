@@ -2,24 +2,52 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-@media not ((prefers-contrast) and (prefers-color-scheme: light)) {
-  #aboutDialogContainer {
-    background-color: #130829;
-    color: #fff;
-    color-scheme: dark;
-  }
+#clientBox {
+  align-items: center;
+  gap: 24px;
+  padding: 24px 28px;
+}
 
-  #bottomBox {
-    background-color: hsla(235, 43%, 10%, 0.5);
+#leftBox {
+  flex: 0 0 150px;
+  min-width: 150px;
+  min-height: 150px;
+  margin: 0;
+  background-position: center;
+  background-size: 150px auto;
+
+  @media (prefers-color-scheme: dark) and (forced-colors: none) {
+    /* Keep the dark disk visible against the system dialog background. */
+    filter: drop-shadow(0 0 1px color-mix(in srgb, currentColor 75%, transparent));
   }
 }
 
 #rightBox {
-  background-size: auto 64px;
-  margin-inline: 30px;
-  padding-top: 64px;
+  flex: 1 1 360px;
+  max-width: 360px;
+  margin: 0;
+  padding-block-start: 52px;
+  background-size: auto 48px;
+
+  &:has(> #aboutDialogName) {
+    padding-block-start: 0;
+    background-image: none;
+  }
+}
+
+#aboutDialogName {
+  margin: 0 0 6px;
+  font-size: 34px;
+  font-weight: var(--font-weight-bold);
+  line-height: 1.1;
 }
 
 #bottomBox {
-  padding: 15px 10px;
+  min-height: 0;
+  padding: 12px 20px;
+  border-block-start: 1px solid var(--border-color-deemphasized);
+}
+
+.bottom-link {
+  margin-inline: 16px;
 }

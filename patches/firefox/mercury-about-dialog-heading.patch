@@ -1,0 +1,27 @@
+diff --git a/browser/base/content/aboutDialog.xhtml b/browser/base/content/aboutDialog.xhtml
+index 6effd7760903c22d92248db48c02c843b2497b4f..4c308caacb7b9b61d72e6aa924acc38329afe383 100644
+--- a/browser/base/content/aboutDialog.xhtml
++++ b/browser/base/content/aboutDialog.xhtml
+@@ -41,6 +41,9 @@
+     <hbox id="clientBox">
+       <vbox id="leftBox" flex="1"/>
+       <vbox id="rightBox">
++#ifdef MOZ_MERCURY
++        <html:h1 id="aboutDialogName" data-l10n-id="about-mercury-name"></html:h1>
++#endif
+         <label id="release" hidden="true">
+         <!-- This string is explicitly not translated -->
+           Extended Support Release
+diff --git a/browser/base/moz.build b/browser/base/moz.build
+index 78b26c6209ed753d2a45475ff354c6a1436db123..c384e9fb1302ffa351c8871d3bde3f4c2aabdf48 100644
+--- a/browser/base/moz.build
++++ b/browser/base/moz.build
+@@ -82,6 +82,8 @@
+ 
+ DEFINES["MOZ_APP_VERSION"] = CONFIG["MOZ_APP_VERSION"]
+ DEFINES["MOZ_APP_VERSION_DISPLAY"] = CONFIG["MOZ_APP_VERSION_DISPLAY"]
++if CONFIG["MOZ_APP_NAME"] == "mercury":
++    DEFINES["MOZ_MERCURY"] = True
+ 
+ # Firefox's about:license: the shared page plus the Mozilla binaries notice.
+ # jar.mn overrides chrome://global/content/license.html with this copy.

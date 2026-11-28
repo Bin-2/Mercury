@@ -1,4 +1,4 @@
-## Copyright (c) 2024 Alex313031.
+# Copyright (c) 2026 Alex313031 and gz83.
 
 ## .mozconfig for cross compiling Mercury Browser for Windows on Linux
 
@@ -59,14 +59,14 @@ export MOZ_REQUIRE_SIGNING=
 export MOZ_TELEMETRY_REPORTING=
 export MOZ_PACKAGE_JSSHELL=1
 
-# API Keys (Google Location Service key is unavailable on WINNT in Firefox 153.)
+# API Keys (Google Location Service key is unavailable on WINNT.)
 ac_add_options --with-google-safebrowsing-api-keyfile=@TOPSRCDIR@/ga
 
 # Branding
 ac_add_options --with-app-name=mercury
 ac_add_options --with-app-basename=Mercury
 ac_add_options --with-branding=browser/branding/mercury
-ac_add_options --with-distribution-id=com.alex313031
+ac_add_options --with-distribution-id=org.mercury
 
 # Autoclobber
 if test -n "${MERCURY_L10N_REPACK:-}"; then

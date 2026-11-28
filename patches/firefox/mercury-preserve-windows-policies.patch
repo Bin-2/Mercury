@@ -1,0 +1,90 @@
+diff --git a/browser/installer/windows/nsis/installer.nsi b/browser/installer/windows/nsis/installer.nsi
+index bdae08d33338d9ac65e626b3c5d393e205348fba..51322fb7d985186bb267b21a1374f13432f7a702 100644
+--- a/browser/installer/windows/nsis/installer.nsi
++++ b/browser/installer/windows/nsis/installer.nsi
+@@ -50,6 +50,8 @@
+ Var PageName
+ Var PreventRebootRequired
+ Var RegisterDefaultAgent
++Var PreservedInstallFile
++!define INSTALLER_PRESERVED_FILE "$PreservedInstallFile"
+ ; Will be the registry hive that we are going to write things like class keys
+ ; into. This will generally be HKLM if running with elevation, otherwise HKCU.
+ Var RegHive
+@@ -255,7 +257,7 @@
+   SetOutPath "$INSTDIR"
+   ${StartInstallLog} "${BrandFullName}" "${AB_CD}" "${AppVersion}" "${GREVersion}"
+ 
+-  StrCpy $R9 "true"
++  StrCpy $R9 ""
+   StrCpy $PreventRebootRequired "false"
+   ${GetParameters} $R8
+   ${GetOptions} "$R8" "/INI=" $R7
+@@ -286,6 +288,16 @@
+   ${InstallGetOption} $R8 "PreventRebootRequired" $PreventRebootRequired
+   ${If} $PreventRebootRequired == "1"
+     StrCpy $PreventRebootRequired "true"
++  ${EndIf}
++
++  ; Keep a deployed policy unless the caller explicitly requests a reset.
++  ${If} $R9 == ""
++  ${AndIf} ${FileExists} "$INSTDIR\distribution\policies.json"
++    StrCpy $R9 "false"
++  ${EndIf}
++  StrCpy $PreservedInstallFile ""
++  ${If} $R9 == "false"
++    StrCpy $PreservedInstallFile "\distribution\policies.json"
+   ${EndIf}
+ 
+   ; Remove directories and files we always control before parsing the uninstall
+diff --git a/toolkit/mozapps/installer/windows/nsis/common.nsh b/toolkit/mozapps/installer/windows/nsis/common.nsh
+index 352600813e7091bb4bfff273f29052a62e463589..d7bec5c23593286fb0d7404f11e71e94043ffd8f 100644
+--- a/toolkit/mozapps/installer/windows/nsis/common.nsh
++++ b/toolkit/mozapps/installer/windows/nsis/common.nsh
+@@ -4206,6 +4206,24 @@
+       StrCmp "$0" "$INSTDIR" +2 +1
+       IfFileExists "$0" +1 create_dir
+ 
++!ifdef INSTALLER_PRESERVED_FILE
++      ${If} "$R3\$R7" == "${INSTALLER_PRESERVED_FILE}"
++        ; An existing file stays in place. Install the payload only if absent.
++        ${Unless} ${FileExists} "$R1$R3\$R7"
++          System::Call 'kernel32::CopyFileW(w R9, w "$R1$R3\$R7", i 1) i .r0'
++          ${If} $0 == 0
++          ${AndUnless} ${FileExists} "$R1$R3\$R7"
++            ${LogMsg} "** ERROR Installing File: $R1$R3\$R7 **"
++            ${OnEndCommon}
++            SetErrorLevel 1
++            Quit
++          ${EndIf}
++        ${EndUnless}
++        ${LogMsg} "Using File: $R1$R3\$R7"
++        GoTo log_uninstall
++      ${EndIf}
++!endif
++
+       ClearErrors
+       ${DeleteFile} "$R1$R3\$R7"
+       IfErrors +1 dest_clear
+@@ -4341,6 +4359,9 @@
+       StrCmp "$R9" "\install.log" end +1 ; Skip the install.log
+       StrCmp "$R9" "\MapiProxy_InUse.dll" end +1 ; Skip the MapiProxy_InUse.dll
+       StrCmp "$R9" "\mozMapi32_InUse.dll" end +1 ; Skip the mozMapi32_InUse.dll
++!ifdef INSTALLER_PRESERVED_FILE
++      StrCmp "$R9" "${INSTALLER_PRESERVED_FILE}" end
++!endif
+ 
+       StrCpy $R1 "$INSTDIR$R9" ; Copy the install dir path and suffix it with the string
+       IfFileExists "$R1" +1 end
+@@ -4488,6 +4509,11 @@
+             StrCpy $R6 "$R6" "" 8
+             ; Copy all but the last char to remove the double quote.
+             StrCpy $R6 "$R6" -1
++!ifdef INSTALLER_PRESERVED_FILE
++            ${If} "\$R6" == "${INSTALLER_PRESERVED_FILE}"
++              ${Continue}
++            ${EndIf}
++!endif
+             ${If} ${FileExists} "$INSTDIR\$R6"
+               ${Unless} "$R9" == "false"
+                 Call $R9

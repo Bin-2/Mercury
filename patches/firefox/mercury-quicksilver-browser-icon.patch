@@ -1,0 +1,103 @@
+diff --git a/browser/app/moz.build b/browser/app/moz.build
+index e0bcda1e3e374dd5861cdb7e2f4530b8b6f2858e..d1ee3c1c3bd0fecf5b9ab10899c546793b3cce79 100644
+--- a/browser/app/moz.build
++++ b/browser/app/moz.build
+@@ -302,6 +302,12 @@
+         icon,
+     )
+ 
++if CONFIG["OS_ARCH"] == "WINNT" and CONFIG["MOZ_APP_NAME"] == "mercury":
++    DEFINES["CUSTOM_QUICKSILVER_ICO"] = '"%s/%s/content/quicksilver.ico"' % (
++        TOPSRCDIR,
++        CONFIG["MOZ_BRANDING_DIRECTORY"],
++    )
++
+ if CONFIG["MOZ_ASAN"] or CONFIG["MOZ_DEBUG"]:
+     WINCONSOLE = True
+ else:
+diff --git a/browser/app/splash.rc b/browser/app/splash.rc
+index ee499e2f0edfc422e979791ab4b06e606f842ff1..7921f028f9ea39995b2dd285c2d6ec570279c639 100644
+--- a/browser/app/splash.rc
++++ b/browser/app/splash.rc
+@@ -20,6 +20,9 @@
+ IDI_CUSTOM_PIXELATED ICON CUSTOM_PIXELATED_ICO
+ IDI_CUSTOM_MOMO ICON CUSTOM_MOMO_ICO
+ IDI_CUSTOM_KIT ICON CUSTOM_KIT_ICO
++#ifdef CUSTOM_QUICKSILVER_ICO
++IDI_CUSTOM_QUICKSILVER ICON CUSTOM_QUICKSILVER_ICO
++#endif
+ 
+ STRINGTABLE DISCARDABLE
+ BEGIN
+diff --git a/browser/components/preferences/tests/browser_browserIcon.js b/browser/components/preferences/tests/browser_browserIcon.js
+index 2684836f9ecc595f9ab4dec3ab5a3e379fabad57..d4c6f84e779a83f1949bd4a8dc3c5601e5b835a7 100644
+--- a/browser/components/preferences/tests/browser_browserIcon.js
++++ b/browser/components/preferences/tests/browser_browserIcon.js
+@@ -5,6 +5,9 @@
+ 
+ const { sinon } = ChromeUtils.importESModule(
+   "resource://testing-common/Sinon.sys.mjs"
++);
++const { AppConstants } = ChromeUtils.importESModule(
++  "resource://gre/modules/AppConstants.sys.mjs"
+ );
+ const { CustomIconManager, ICON_CATALOG } = ChromeUtils.importESModule(
+   "moz-src:///browser/components/shell/CustomIconManager.sys.mjs"
+@@ -163,9 +166,11 @@
+       item => item.value
+     );
+ 
++    const mercuryIcons =
++      AppConstants.MOZ_APP_NAME === "mercury" ? ["quicksilver"] : [];
+     Assert.deepEqual(
+       basicValues,
+-      ["default", "retro2004", "retro2017", "pride", "minimal"],
++      ["default", ...mercuryIcons, "retro2004", "retro2017", "pride", "minimal"],
+       "Basic picker offers the default plus the non-gated icons"
+     );
+     Assert.deepEqual(
+@@ -175,10 +180,11 @@
+     );
+ 
+     // Choosing a Basic icon applies it.
+-    await selectPickerValue(basic, "retro2004");
++    const choice = mercuryIcons[0] ?? "retro2004";
++    await selectPickerValue(basic, choice);
+     await TestUtils.waitForCondition(
+-      () => CustomIconManager.apply.calledWith("retro2004"),
+-      "apply('retro2004') called when a Basic icon is chosen"
++      () => CustomIconManager.apply.calledWith(choice),
++      `apply('${choice}') called when a Basic icon is chosen`
+     );
+ 
+     // Choosing the default reverts.
+diff --git a/browser/components/shell/CustomIconManager.sys.mjs b/browser/components/shell/CustomIconManager.sys.mjs
+index 768a0b686f946f34afb654558622863c49cc7401..fb96c54100b90a6df04f1fa5d443fc82dccadc11 100644
+--- a/browser/components/shell/CustomIconManager.sys.mjs
++++ b/browser/components/shell/CustomIconManager.sys.mjs
+@@ -52,6 +52,13 @@
+     iconResourceId: 0,
+     preview: "chrome://branding/content/icon64.png",
+     l10nId: "appearance-browser-icon-default",
++  }),
++  ...(AppConstants.MOZ_APP_NAME === "mercury" && {
++    quicksilver: Object.freeze({
++      iconResourceId: 1199, // IDI_CUSTOM_QUICKSILVER
++      preview: "chrome://branding/content/quicksilver.ico",
++      l10nId: "appearance-browser-icon-quicksilver",
++    }),
+   }),
+   retro2004: Object.freeze({
+     iconResourceId: 1100, // IDI_CUSTOM_RETRO2004
+diff --git a/toolkit/xre/nsNativeAppSupportWin.h b/toolkit/xre/nsNativeAppSupportWin.h
+index 933b33c277fe04c03a3f334be4b4bb9a1d6c8271..0eeb8d253858531df9f713b67681a21a0a1e8e63 100644
+--- a/toolkit/xre/nsNativeAppSupportWin.h
++++ b/toolkit/xre/nsNativeAppSupportWin.h
+@@ -44,6 +44,7 @@
+ #define IDI_CUSTOM_MOMO 1105
+ #define IDI_CUSTOM_PRIDE 1106
+ #define IDI_CUSTOM_KIT 1107
++#define IDI_CUSTOM_QUICKSILVER 1199
+ 
+ // String that goes in the WinXP Start Menu.
+ #define IDS_STARTMENU_APPNAME 103

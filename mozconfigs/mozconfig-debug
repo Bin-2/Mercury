@@ -1,4 +1,4 @@
-## Copyright (c) 2024 Alex313031.
+# Copyright (c) 2026 Alex313031 and gz83.
 
 ## .mozconfig for Mercury Browser (Linux)
 
@@ -12,6 +12,7 @@ ac_add_options --enable-bootstrap
 export MOZ_INCLUDE_SOURCE_INFO=1
 
 # Optimization settings
+ac_add_options --enable-debug
 ac_add_options --enable-clang-plugin
 ac_add_options --enable-optimize="-Og -msse3 -mavx -mtune=sandybridge -mno-gather -mno-scatter -ffp-contract=off"
 ac_add_options --enable-rust-simd
@@ -48,7 +49,7 @@ ac_add_options --with-google-safebrowsing-api-keyfile=@TOPSRCDIR@/ga
 ac_add_options --with-app-name=mercury
 ac_add_options --with-app-basename=Mercury
 ac_add_options --with-branding=browser/branding/mercury
-ac_add_options --with-distribution-id=com.alex313031
+ac_add_options --with-distribution-id=org.mercury
 
 # Autoclobber
 if test -n "${MERCURY_L10N_REPACK:-}"; then

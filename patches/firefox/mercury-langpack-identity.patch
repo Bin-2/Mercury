@@ -1,0 +1,20 @@
+diff --git a/python/mozbuild/mozbuild/repackaging/msix.py b/python/mozbuild/mozbuild/repackaging/msix.py
+--- a/python/mozbuild/mozbuild/repackaging/msix.py
++++ b/python/mozbuild/mozbuild/repackaging/msix.py
+@@ -591,6 +591,8 @@
+                 # are presented in CI.
+                 base, locale = os.path.split(os.path.dirname(p))
+ 
++                langpack_app = "firefox" if app_name == "mercury" else app_name
++
+                 # Like "locale-LOCALE/langpack-LOCALE@firefox.mozilla.org.xpi".  This is what AMO
+                 # serves and how flatpak builds name langpacks, but not how snap builds name
+                 # langpacks.  I can't explain the discrepancy.
+@@ -598,6 +600,6 @@
+                     mozpath.join(
+                         base,
+                         f"locale-{locale}",
+-                        f"langpack-{locale}@{app_name}.mozilla.org.xpi",
++                        f"langpack-{locale}@{langpack_app}.mozilla.org.xpi",
+                     )
+                 )

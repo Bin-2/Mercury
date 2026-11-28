@@ -10,13 +10,13 @@
 # instead of BrandFullName and typically should not be modified.
 !define BrandFullNameInternal "Mercury"
 !define BrandFullName         "Mercury"
-!define CompanyName           "Alex313031"
-!define URLInfoAbout          "https://github.com/Alex313031/Mercury#readme"
-!define URLUpdateInfo         "https://github.com/Alex313031/Mercury/releases"
-!define HelpLink              "https://github.com/Alex313031/Mercury/issues"
+!define CompanyName           "Mercury"
+!define URLInfoAbout          "https://github.com/gz83/Mercury#readme"
+!define URLUpdateInfo         "https://github.com/gz83/Mercury/releases"
+!define HelpLink              "https://github.com/gz83/Mercury/issues"
 
-!define URLManualDownload "https://github.com/Alex313031/Mercury/releases"
-!define URLSystemRequirements "https://github.com/Alex313031/Mercury/blob/main/docs/SYSTEM_REQUIREMENTS.md"
+!define URLManualDownload "https://github.com/gz83/Mercury/releases"
+!define URLSystemRequirements "https://github.com/gz83/Mercury/blob/main/docs/SYSTEM_REQUIREMENTS.md"
 !define Channel "release"
 
 # Mercury releases multiple CPU-specific Windows installers and does not

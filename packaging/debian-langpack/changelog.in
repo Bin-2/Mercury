@@ -1,0 +1,5 @@
+${PKG_NAME} (${PKG_VERSION}) stable; urgency=medium
+
+  * Package a Mercury language pack with Firefox's Debian repackaging workflow.
+
+ -- Mercury Browser maintainers <maintainers@mercury.invalid>  ${CHANGELOG_DATE}

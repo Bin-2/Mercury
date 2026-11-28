@@ -20,5 +20,11 @@
 # This brand name can be used in messages where the product name must remain
 # unchanged across different release variants.
 -brand-product-name = Mercury
--vendor-short-name = Alex313031
-trademarkInfo = { "Mercury logos are copyrights of Alex313031." }
+# Shared Mozilla-service wording must identify Mozilla, not Mercury's authors.
+-vendor-short-name = Mozilla
+trademarkInfo = { " " }
+
+about-mercury-name = { -brand-full-name }
+
+appearance-browser-icon-quicksilver =
+    .label = Quicksilver

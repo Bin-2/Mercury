@@ -1,0 +1,11 @@
+Source: ${PKG_NAME}
+Maintainer: Mercury Browser maintainers <maintainers@mercury.invalid>
+Priority: optional
+Section: web
+Build-Depends: debhelper (>= 9)
+Homepage: https://github.com/gz83/Mercury
+
+Package: ${PKG_NAME}
+Architecture: ${ARCH_NAME}
+Depends: ${DEPENDS}
+Description: ${DESCRIPTION}

@@ -1,6 +1,6 @@
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
 Upstream-Name: Mercury
-Source: https://github.com/Alex313031/Mercury
+Source: https://github.com/gz83/Mercury
 
 Files: *
 Copyright: 1998-2026 Mozilla contributors
