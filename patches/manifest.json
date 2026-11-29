@@ -102,6 +102,10 @@
       ]
     },
     {
+      "file": "mercury-langpack-branding.patch",
+      "roles": []
+    },
+    {
       "file": "mercury-profileserver-software-rendering.patch",
       "roles": []
     },

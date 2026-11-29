@@ -14,14 +14,26 @@
 ## brand unaltered in prominent UI positions.
 ##
 -brand-shorter-name = Mercury
+    .gender = masculine
+    .case-status = no-cases
 -brand-short-name = Mercury
+    .gender = masculine
+    .case-status = no-cases
 -brand-shortcut-name = Mercury
+    .gender = masculine
+    .case-status = no-cases
 -brand-full-name = Mercury
+    .gender = masculine
+    .case-status = no-cases
 # This brand name can be used in messages where the product name must remain
 # unchanged across different release variants.
 -brand-product-name = Mercury
+    .gender = masculine
+    .case-status = no-cases
 # Shared Mozilla-service wording must identify Mozilla, not Mercury's authors.
 -vendor-short-name = Mozilla
+    .gender = feminine
+    .case-status = no-cases
 trademarkInfo = { " " }
 
 about-mercury-name = { -brand-full-name }

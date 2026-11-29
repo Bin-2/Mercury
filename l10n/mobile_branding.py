@@ -1,37 +1,17 @@
 """Keep references to Mozilla's mobile browser independent of desktop branding."""
 
+import json
+from pathlib import Path
 import re
 
 
+_RULES_PATH = (
+    Path(__file__).resolve().parents[1]
+    / "browser/branding/mercury/content/firefox-mobile-messages.json"
+)
 FIREFOX_MOBILE_MESSAGES = {
-    "browser/browser/preferences/moreFromMozilla.ftl": (
-        "more-from-moz-firefox-mobile-title",
-        "more-from-moz-firefox-mobile-title-1",
-        "more-from-moz-firefox-mobile",
-        "more-from-moz-qr-code-firefox-mobile-img",
-    ),
-    "browser/browser/preferences/fxaPairDevice.ftl": (
-        "fxa-qrcode-pair-title",
-        "fxa-qrcode-pair-step1",
-    ),
-    "browser/browser/firefoxView.ftl": (
-        "firefoxview-syncedtabs-adddevice-description-2",
-        "firefoxview-syncedtabs-adddevice-description-3",
-        "firefoxview-syncedtabs-adddevice-primarybutton",
-    ),
-    "browser/browser/protections.ftl": ("mobile-app-links",),
-    "browser/browser/newtab/newtab.ftl": (
-        "newtab-download-mobile-highlight-title",
-        "newtab-download-mobile-highlight-body-variant-c",
-        "newtab-download-mobile-highlight-image",
-    ),
-    "browser/browser/newtab/onboarding.ftl": (
-        "mr2022-onboarding-mobile-download-cta-text",
-        "mr2022-onboarding-no-mobile-download-cta-text",
-        "mr2022-onboarding-mobile-download-image-alt",
-        "desktop-to-mobile-subtitle",
-        "desktop-to-mobile-qr-code-alt",
-    ),
+    path: tuple(keys)
+    for path, keys in json.loads(_RULES_PATH.read_text(encoding="utf-8")).items()
 }
 
 

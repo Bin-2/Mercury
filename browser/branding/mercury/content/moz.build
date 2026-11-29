@@ -3,3 +3,8 @@
 # file, You can obtain one at http://mozilla.org/MPL/2.0/.
 
 JAR_MANIFESTS += ["jar.mn"]
+
+# Keep the invariant product names out of per-locale jar manifests.
+FINAL_TARGET_FILES.chrome.browser.content.branding.localization.branding += [
+    "../locales/en-US/brand.ftl",
+]

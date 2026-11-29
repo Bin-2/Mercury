@@ -1,0 +1,71 @@
+diff --git a/toolkit/components/extensions/Extension.sys.mjs b/toolkit/components/extensions/Extension.sys.mjs
+--- a/toolkit/components/extensions/Extension.sys.mjs
++++ b/toolkit/components/extensions/Extension.sys.mjs
+@@ -4692,7 +4692,13 @@
+ 
+   async startup() {
+     this.chromeRegistryHandle = null;
+-    if (this.startupData.chromeEntries.length) {
++    // Firefox language packs must not replace Mercury's legacy product names.
++    // Filter at startup so already-installed packs and their caches are covered.
++    const chromeEntries =
++      AppConstants.MOZ_APP_NAME === "mercury"
++        ? this.startupData.chromeEntries.filter(entry => entry[1] !== "branding")
++        : this.startupData.chromeEntries;
++    if (chromeEntries.length) {
+       const manifestURI = Services.io.newURI(
+         "manifest.json",
+         null,
+@@ -4700,7 +4706,7 @@
+       );
+       this.chromeRegistryHandle = lazy.aomStartup.registerChrome(
+         manifestURI,
+-        this.startupData.chromeEntries
++        chromeEntries
+       );
+     }
+ 
+@@ -4719,6 +4725,20 @@
+       );
+     });
+ 
++    if (AppConstants.MOZ_APP_NAME === "mercury") {
++      const { createMercuryLangpackSources } = ChromeUtils.importESModule(
++        "chrome://branding/content/MercuryLangpackBranding.sys.mjs"
++      );
++      fileSources.push(
++        ...(await createMercuryLangpackSources(
++          langpackId,
++          this.manifestCacheKey[1],
++          this.startupData.languages,
++          l10nRegistrySources
++        ))
++      );
++    }
++
+     L10nRegistry.getInstance().registerSources(fileSources);
+ 
+     Langpack.activeLangpackIds.add(langpackId);
+@@ -4739,6 +4759,12 @@
+     const sourcesToRemove = Object.keys(
+       this.startupData.l10nRegistrySources
+     ).map(sourceName => `${sourceName}-${this.startupData.langpackId}`);
++    if (AppConstants.MOZ_APP_NAME === "mercury") {
++      sourcesToRemove.push(
++        `mercury-branding-${this.langpackId}`,
++        `mercury-mobile-${this.langpackId}`
++      );
++    }
+     L10nRegistry.getInstance().removeSources(sourcesToRemove);
+ 
+     if (this.chromeRegistryHandle) {
+@@ -4747,6 +4773,9 @@
+     }
+ 
+     lazy.resourceProtocol.setSubstitution(this.startupData.langpackId, null);
++    if (AppConstants.MOZ_APP_NAME === "mercury") {
++      lazy.resourceProtocol.setSubstitution(`mercury-${this.langpackId}`, null);
++    }
+ 
+     Langpack.activeLangpackIds.delete(this.startupData.langpackId);
+ 
