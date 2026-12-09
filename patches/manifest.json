@@ -6,6 +6,10 @@
       "roles": []
     },
     {
+      "file": "mercury-nova-preferences.patch",
+      "roles": []
+    },
+    {
       "file": "mercury-customizable-ui.patch",
       "roles": []
     },

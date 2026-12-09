@@ -6,7 +6,9 @@ Mercury is a [Firefox](https://www.mozilla.org/en-US/firefox/) fork with compile
 
 Following the original maintainers' objections to unofficial builds (and use of the original logo), this fork uses a new **Quicksilver** logo, freely available for reuse.
 
-The current build is based on **Firefox 161.0** and targets **Windows**.
+The current build is based on **Firefox 162.0** and targets **Windows**.
+
+Nova remains enabled by default. Both `browser.nova.enabled` and `browser.newtabpage.activity-stream.nova.enabled` can be changed in `about:config`.
 
 This is a personal project, shared for anyone who finds it useful.
 

@@ -1,41 +1,3 @@
-diff --git a/browser/components/preferences/config/moreFromMozilla.mjs b/browser/components/preferences/config/moreFromMozilla.mjs
-index d9438d6454b3639e95752e7059a20da60837a5f0..51484967e124ff9f5c540073c0491d49d41ccde2 100644
---- a/browser/components/preferences/config/moreFromMozilla.mjs
-+++ b/browser/components/preferences/config/moreFromMozilla.mjs
-@@ -226,7 +226,7 @@ SettingGroupManager.registerGroups({
-         id: "promoGroup",
-         control: "moz-fieldset",
-         l10nId: "more-from-moz-firefox-mobile",
--        iconSrc: "chrome://branding/content/about-logo.svg",
-+        iconSrc: "chrome://browser/content/preferences/firefox-mobile.svg",
-         headingLevel: 2,
-         items: [
-           {
-diff --git a/browser/components/preferences/jar.mn b/browser/components/preferences/jar.mn
-index 3ea5d2abc770fbb5521afba7c218cc71aeaef423..65114031001152bff45115729f6672b838a6c3c7 100644
---- a/browser/components/preferences/jar.mn
-+++ b/browser/components/preferences/jar.mn
-@@ -17,6 +17,7 @@ browser.jar:
-    content/browser/preferences/fxaPairDevice.js
-    content/browser/preferences/findInPage.js
-    content/browser/preferences/more-from-mozilla-qr-code-simple.svg
-+   content/browser/preferences/firefox-mobile.svg                     (../../branding/official/content/about-logo.svg)
-    content/browser/preferences/browser-layout-horizontal.svg
-    content/browser/preferences/browser-layout-vertical.svg
-    content/browser/preferences/web-appearance-dark.svg
-diff --git a/browser/components/preferences/moreFromMozilla.inc.xhtml b/browser/components/preferences/moreFromMozilla.inc.xhtml
-index 646e78a56679c1cee609a6ad1b1c50f4e349f2d4..3fb177ab7c8b43d88e7571114f2eea86e6b45631 100644
---- a/browser/components/preferences/moreFromMozilla.inc.xhtml
-+++ b/browser/components/preferences/moreFromMozilla.inc.xhtml
-@@ -38,7 +38,7 @@
-       <h3 class="qr-code-box-title"/>
-       <div class="qr-code-box-image-wrapper">
-         <img class="qr-code-box-image"/>
--        <img class="qr-code-box-logo" src="chrome://branding/content/about-logo.svg"/>
-+        <img class="qr-code-box-logo" src="chrome://browser/content/preferences/firefox-mobile.svg"/>
-       </div>
-       <a class="qr-code-link text-link" target="_blank" hidden=""/>
-     </div>
 diff --git a/browser/locales/en-US/browser/firefoxView.ftl b/browser/locales/en-US/browser/firefoxView.ftl
 index 78cda581da39c7970f65ee62017d04f1f7377995..e689582bcf5e4b0f891d10ce909e430e74ef3946 100644
 --- a/browser/locales/en-US/browser/firefoxView.ftl
@@ -57,10 +19,10 @@ index 78cda581da39c7970f65ee62017d04f1f7377995..e689582bcf5e4b0f891d10ce909e430e
  firefoxview-tabpickup-synctabs-primarybutton = Sync open tabs
  firefoxview-tabpickup-synctabs-primarybutton-2 = Turn on tab syncing
 diff --git a/browser/locales/en-US/browser/newtab/newtab.ftl b/browser/locales/en-US/browser/newtab/newtab.ftl
-index 3e0ce06b4b0d05b6aed4fae6f4f730a0318fb27b..6b72d13a883c97405a64e3c2992e8f0d4a5c951b 100644
+index 81db1e66fe56c15c14c684bb99cbfce0b50327c1..08bd50dfebf2f46ac8b47f2d6533a97421fd3eb3 100644
 --- a/browser/locales/en-US/browser/newtab/newtab.ftl
 +++ b/browser/locales/en-US/browser/newtab/newtab.ftl
-@@ -754,13 +754,13 @@ newtab-wallpaper-feature-highlight-cta = Choose wallpaper
+@@ -764,13 +764,13 @@ newtab-wallpaper-feature-highlight-cta = Choose wallpaper
  
  ## Strings for download mobile highlight
  
@@ -76,9 +38,9 @@ index 3e0ce06b4b0d05b6aed4fae6f4f730a0318fb27b..6b72d13a883c97405a64e3c2992e8f0d
 +    .aria-label = QR code to download Firefox for mobile
  
  ## Strings for reporting issues with ads and content
- 
+ ## Preceded by "Why are you reporting this?"
 diff --git a/browser/locales/en-US/browser/newtab/onboarding.ftl b/browser/locales/en-US/browser/newtab/onboarding.ftl
-index 5794e31bb2b66426bfa229943707aff89793b394..a8d7e60c8ea2acb2c45055bbc7f906c252dfd677 100644
+index 3434b983ab2822d7c7991bf92c669b1a3426ec3b..4502f9b2b45e6e1af5c6c3eb71a59d50f0184d7c 100644
 --- a/browser/locales/en-US/browser/newtab/onboarding.ftl
 +++ b/browser/locales/en-US/browser/newtab/onboarding.ftl
 @@ -252,8 +252,8 @@ mr2022-onboarding-import-primary-button-label-no-attribution = Import from previ
@@ -101,7 +63,7 @@ index 5794e31bb2b66426bfa229943707aff89793b394..a8d7e60c8ea2acb2c45055bbc7f906c2
  mr2022-onboarding-pin-private-image-alt =
    .aria-label = Magic wand makes { -brand-product-name } private browsing logo appear out of a hat
  mr2022-onboarding-privacy-segmentation-image-alt =
-@@ -484,12 +484,12 @@ multi-profile-callout-cta = Create a profile
+@@ -479,12 +479,12 @@ multi-profile-callout-cta = Create a profile
  desktop-to-mobile-headline = Download, sync, and go!
  
  # The phrase, 'on the go', is used to describe when people are very busy and are traveling from place to place.
@@ -132,33 +94,18 @@ index 9090377b52bde1dc35cccc013393afb3c1c69b6a..df6e6d064ae29977829947a45bc22a19
  fxa-qrcode-pair-step2-device-steps = 2. Go to the menu and tap <strong>Sign in</strong>
  
 diff --git a/browser/locales/en-US/browser/preferences/moreFromMozilla.ftl b/browser/locales/en-US/browser/preferences/moreFromMozilla.ftl
-index ac655663e02aaa50272fe38d4bc472d9008070cd..536f2c2e6d93cf5e53700e303571eba34850ab91 100644
+index 6390ecdcff7e23ab59848160add08f9bc82ccb0f..ee832ce219ef602589be7779de808bf40ea149d4 100644
 --- a/browser/locales/en-US/browser/preferences/moreFromMozilla.ftl
 +++ b/browser/locales/en-US/browser/preferences/moreFromMozilla.ftl
-@@ -13,11 +13,11 @@ more-from-moz-category =
- 
- more-from-moz-subtitle = Check out other { -vendor-short-name } products that work to support a healthy internet.
- 
--more-from-moz-firefox-mobile-title = { -brand-product-name } Mobile
-+more-from-moz-firefox-mobile-title = Firefox Mobile
- more-from-moz-firefox-mobile-description = The mobile browser that puts your privacy first.
--more-from-moz-firefox-mobile-title-1 = { -brand-product-name } for Mobile
-+more-from-moz-firefox-mobile-title-1 = Firefox for Mobile
+@@ -9,7 +9,7 @@ more-from-moz-title2 = More from { -vendor-short-name }
+ more-from-moz-page-header =
+     .heading = More from { -vendor-short-name }
  more-from-moz-firefox-mobile =
 -    .label = { -brand-product-name } for Mobile
 +    .label = Firefox for Mobile
      .description = The mobile browser that puts your privacy first.
  
- more-from-moz-mozilla-vpn-title = { -mozilla-vpn-brand-name }
-@@ -26,7 +26,7 @@ more-from-moz-mozilla-vpn-description = Discover an added layer of anonymous bro
- more-from-moz-qr-code-box-firefox-mobile-title = Download using your mobile device. Point your camera at the QR code. When a link appears, tap it.
- more-from-moz-qr-code-box-firefox-mobile-button = Send an email to your phone instead
- more-from-moz-qr-code-firefox-mobile-img =
--  .alt = QR code to download { -brand-product-name } Mobile
-+  .alt = QR code to download Firefox Mobile
- 
- more-from-moz-button-mozilla-vpn-2 = Get VPN
- 
+ more-from-moz-learn-more-link = Learn more
 diff --git a/browser/locales/en-US/browser/protections.ftl b/browser/locales/en-US/browser/protections.ftl
 index 5a20984cb96f39d44caf4ec80381d43ed82ac39b..44dcc2ed6400bf11563fe556296bb336c05e0caf 100644
 --- a/browser/locales/en-US/browser/protections.ftl

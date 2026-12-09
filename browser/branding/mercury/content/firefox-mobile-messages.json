@@ -1,9 +1,6 @@
 {
   "browser/browser/preferences/moreFromMozilla.ftl": [
-    "more-from-moz-firefox-mobile-title",
-    "more-from-moz-firefox-mobile-title-1",
-    "more-from-moz-firefox-mobile",
-    "more-from-moz-qr-code-firefox-mobile-img"
+    "more-from-moz-firefox-mobile"
   ],
   "browser/browser/preferences/fxaPairDevice.ftl": [
     "fxa-qrcode-pair-title",
